@@ -1,9 +1,8 @@
 [package]
-name = "rust_arduino_interface"
+name = "rust_serial_interface"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-egui = "0.38.1"
+iced = "0.14.0"
 serialport = "4.10.1"
-winit = "0.30.13"
