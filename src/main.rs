@@ -4,11 +4,11 @@ mod ui;
 mod serial;
 
 fn main() -> iced::Result {
-    // 1. Run the serial listener in the background so it doesn't block the UI
+    // Add necessary logic in the background w multithreading so it doesn't block the UI
     thread::spawn(|| {
         serial::listen();
     });
 
-    // 2. Run the UI on the main thread (no semicolon so it returns iced::Result)
+    // Run the UI on the main thread (no semicolon so it returns iced::Result)
     ui::run()
 }
