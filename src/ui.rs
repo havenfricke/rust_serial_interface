@@ -58,6 +58,7 @@ impl App {
     }
 
     fn view(&self) -> Element<'_, Message> {
+        
         let counter_row = row![
             button("-").on_press(Message::Decrement),
             text(self.counter).size(28),
