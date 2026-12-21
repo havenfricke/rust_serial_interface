@@ -9,6 +9,6 @@ fn main() -> iced::Result {
         serial::listen();
     });
 
-    // Run the UI on the main thread (no semicolon so it returns iced::Result)
+    // Run the UI on the main thread (no semicolon in Rust so it returns iced::Result)
     ui::run()
 }
