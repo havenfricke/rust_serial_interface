@@ -1,5 +1,6 @@
 use std::thread; //multi-threading for Rust
 
+#[path = "ui/ui.rs"]
 mod ui;
 mod serial;
 

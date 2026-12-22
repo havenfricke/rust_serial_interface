@@ -4,6 +4,10 @@
 use iced::widget::{button, column, container, row, text, text_input};
 use iced::{window, Alignment, Element, Length, Subscription, Task, Theme};
 
+// import state module then specify to use App struct
+mod state;
+use state::App;
+
 /// Entry point called from main.rs.
 pub fn run() -> iced::Result {
     iced::application(App::new, App::update, App::view)
@@ -12,14 +16,6 @@ pub fn run() -> iced::Result {
         .subscription(App::subscription)
         .exit_on_close_request(false)
         .run()
-}
-
-/// Application state.
-#[derive(Default)]
-struct App {
-    counter: i32,
-    input: String,
-    submitted: Vec<String>,
 }
 
 /// Every event the UI can produce.
