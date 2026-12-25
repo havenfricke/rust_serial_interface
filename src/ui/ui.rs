@@ -6,14 +6,14 @@ use iced::{window, Alignment, Element, Length, Subscription, Task, Theme};
 
 // import state module then specify to use App struct
 mod state;
-use state::App;
+use state::AppState;
 
 /// Entry point called from main.rs.
 pub fn run() -> iced::Result {
-    iced::application(App::new, App::update, App::view)
+    iced::application(AppState::new, AppState::update, AppState::view)
         .title("Hello, Rust Window!")
-        .theme(App::theme)
-        .subscription(App::subscription)
+        .theme(AppState::theme)
+        .subscription(AppState::subscription)
         .exit_on_close_request(false)
         .run()
 }
@@ -28,7 +28,7 @@ enum Message {
     CloseRequested(window::Id),
 }
 
-impl App {
+impl AppState {
     fn new() -> (Self, Task<Message>) {
         (Self::default(), Task::none())
     }

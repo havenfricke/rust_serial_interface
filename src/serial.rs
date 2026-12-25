@@ -1,9 +1,10 @@
 use std::io::{Read, Write};
 use std::time::Duration;
 
-pub fn listen() {
+
+pub fn listen(port: &str) {
     list_ports();
-    let mut port = serialport::new("COM3", 9600)
+    let mut port = serialport::new(port, 9600)
         .timeout(Duration::from_millis(100))
         .open()
         .expect("Failed to open COM3");

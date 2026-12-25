@@ -7,7 +7,7 @@ mod serial;
 fn main() -> iced::Result {
     // Add necessary logic in the background w multithreading so it doesn't block the UI
     thread::spawn(|| {
-        serial::listen();
+        serial::listen("COM3");
     });
 
     // Run the UI on the main thread (no semicolon in Rust so it returns iced::Result)
